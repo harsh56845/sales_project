@@ -1,0 +1,38 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+
+      - name: Install Dependencies
+        run: |
+          pip install pytest
+          pip install databricks-cli
+
+      - name: Run Tests
+        run: pytest
+
+      - name: Validate Bundle
+        run: databricks bundle validate
+
+      - name: Deploy Bundle
+        env:
+          DATABRICKS_HOST: https://dbc-c001d95c-da8c.cloud.databricks.com 
+          #  ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: dapi6808c6c7cbdeb058d0b101af1fd3ecbe
+          # ${{ secrets.DATABRICKS_TOKEN }}
+        run: databricks bundle deploy -t prod

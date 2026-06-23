@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    sales_job:
+      name: sales_job
+
+      tasks:
+        - task_key: bronze
+          environment_key: default_env
+          spark_python_task:
+            python_file: ../src/bronze.py
+
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          environment_key: default_env
+          spark_python_task:
+            python_file: ../src/silver.py
+
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          environment_key: default_env
+          spark_python_task:
+            python_file: ../src/gold.py
+
+      environments:
+        - environment_key: default_env
+          spec:
+            client: "2"

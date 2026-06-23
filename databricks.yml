@@ -1,0 +1,15 @@
+bundle:
+  name: sales_project
+
+include:
+  - resources/*.yml
+  
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-c001d95c-da8c.cloud.databricks.com
+
+  prod:
+    workspace:
+      host: https://dbc-c001d95c-da8c.cloud.databricks.com
